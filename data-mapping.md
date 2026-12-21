@@ -126,7 +126,7 @@ A/B/C2/D2/E2/G/H/I 와 동일하다.
 
 | 필드                                                       | 이유                                                                                                                              |
 | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| 전 페이지 `mediaType` / `videos`                           | 원본에 비디오 영역이 없다 (`.vimeoWrap` CSS 는 있으나 미사용)                                                                     |
+| `index.signature` 외 전 페이지 `mediaType` / `videos`      | 원본에 비디오 영역이 없다. 예외: 히어로 위 `.vimeoWrap` 인트로 영상(055poolvilla.kr) 은 `index.signature.videos` 로 받는다 (아래) |
 | `index.signature.images`                                   | 본체가 `facilities[]` 라 사진 자리가 없다. (`index.essence.images` 는 투명 헤더 `.logo1` 용 흰 로고 칸으로 쓴다 — 비면 대표 로고) |
 | `layoutMap.about.title` / `description`                    | 배치도 이미지 옆에 글을 놓을 자리가 없다                                                                                          |
 | `reservation.about.title` / `description`                  | dt/dd 가 `이용안내` / `환불정보` 고정 라벨이다                                                                                    |
@@ -187,6 +187,7 @@ A/B/C2/D2/E2/G/H/I 와 동일하다.
 
 | 슬롯                               | 데이터                                                        |
 | ---------------------------------- | ------------------------------------------------------------- |
+| `[data-index-hero-video-wrap]` / `[data-index-hero-video]` | `signature.videos[isSelected][0]` — 히어로 위 `.vimeoWrap` 인트로 영상. `signature.mediaType === 'video'` 일 때만, 없으면 밴드째 숨김 (원본 055poolvilla.kr, template-A 와 같은 자리) |
 | `[data-index-hero-title]`          | `hero.title` → 숙소명                                         |
 | `[data-index-hero-description]`    | `hero.description` → `Welcome To {영문명}`                    |
 | `[data-index-hero-slides]`         | `hero.images` → `property.images[0].thumbnail`+`exterior`     |
@@ -273,8 +274,8 @@ A/B/C2/D2/E2/G/H/I 와 동일하다.
 | `[data-room-hero-slides]`                                  | `pages.room[].hero.images` → 객실 인테리어/썸네일     |
 | `[data-room-nav]`                                          | `renderRoomNav(…, currentId)` — 그룹 안이면 펼침      |
 | `[data-room-name]`                                         | 객실명 (`roomtypes[].name` → `rooms[].name`)          |
-| `[data-room-structure]`                                    | `rooms[].roomStructures[0]` + `totalRoomCount` (객실 정보 표 유형 칸만. 객실명 아래 줄은 뺐다) |
-| `[data-room-notice]`                                       | `rooms[].roomInfo` → `usageGuide` → 원본 문장         |
+| `[data-room-structure]`                                    | `rooms[].roomStructures[0]` + `totalRoomCount` (객실명 아래 줄 + 객실 정보 표 유형 칸) |
+| `[data-room-notice]`                                       | 체크인·체크아웃(`rooms[].timeSettings` → `property.checkin/checkout`) + `property.checkInOutInfo` 의 부가정보 줄 → 원본 문장. `usageGuide`(트립 예전 소개)는 쓰지 않는다 |
 | `[data-room-base-occupancy]` / `[data-room-max-occupancy]` | `rooms[].baseOccupancy` / `maxOccupancy`              |
 | `[data-room-size]`                                         | `rooms[].sizePyeong` → `size`(㎡) 환산, **항상 `평`** |
 | `[data-room-amenities]`                                    | `rooms[].amenities[]` → `집기품목 : …`                |
